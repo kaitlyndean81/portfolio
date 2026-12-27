@@ -1,0 +1,55 @@
+
+:root {
+  /* Background colors */
+  --color-cream: #F8F5EF;
+  --color-white: #FFFFFF;
+
+  /* Green palette */
+  --color-sage: #A8B5A0;
+  --color-forest: #344B3B;
+  --color-deep-forest: #26392D;
+
+  /* Lavender palette */
+  --color-lavender: #C9BED8;
+  --color-soft-lavender: #EAE4F0;
+
+  /* Rose palette */
+  --color-rose: #D8B8B5;
+  --color-soft-rose: #F1E5E2;
+
+  /* Text colors */
+  --color-text: #514E4A;
+  --color-text-light: #77716C;
+  --color-heading: #344B3B;
+
+  /* Borders */
+  --color-border: #E5DED5;
+
+  /* Typography */
+  --font-heading: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Nunito Sans', Arial, sans-serif;
+
+  /* Font sizes */
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-large: 1.25rem;
+  --text-subheading: 1.75rem;
+  --text-heading: 2.5rem;
+  --text-display: 3.5rem;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 5rem;
+
+  /* Layout */
+  --content-width: 1200px;
+  --page-padding: 2rem;
+
+  /* Borders and shadows */
+  --border-radius: 8px;
+  --shadow-soft: 0 4px 20px rgba(52, 75, 59, 0.08);
+}
