@@ -14,7 +14,7 @@ function App() {
       <header className="site-header">
         <div className="header-inner">
           <NavLink to="/" className="site-logo">
-            Your Name
+            Kaitlyn Dean
           </NavLink>
 
           <nav className="main-navigation" aria-label="Main navigation">
@@ -38,7 +38,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <p>© {new Date().getFullYear()} Your Name. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Kaitlyn Dean. All rights reserved.</p>
       </footer>
     </BrowserRouter>
   )
