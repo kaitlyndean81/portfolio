@@ -7,8 +7,10 @@ function Contact() {
       <h1>Let's Connect</h1>
 
       <p>
-        Have a question, an opportunity, or something
-        you'd like to discuss? I'd love to hear from you.
+        Whether you'd like to discuss technology, research, nature,
+        or simply share an interesting idea, I'd be happy to hear
+        from you. I'm always open to connecting with others
+        who enjoy learning, exploring new ideas, and sharing knowledge.
       </p>
 
       <div className="contact-details">

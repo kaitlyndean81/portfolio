@@ -11,27 +11,26 @@ function Home() {
 />
 <img src={birdSprig} alt="" className="home-bird" aria-hidden="true" />
       <div className="home-intro">
-        <p className="eyebrow">A little about me</p>
+        <p className="eyebrow">I'm so happy you're here!</p>
 
         <h1>
-          A little space for
-          <span> everything I am.</span>
+          A green leaf for 
+          <span> everything I see.</span>
         </h1>
 
         <p className="home-introduction">
-          I'm a curious, creative, and continually learning individual
-          with interests spanning technology, nature, animals,
-          and the world around me.
+         I'm always finding something new to learn, something interesting to explore, or another question I want to understand.
+         My interests take me through technology, nature, animals, science, and everything in between.
         </p>
 
         <p className="home-description">
-          This is a space to share what I'm learning, the things
-          that inspire me, and the ideas I'm exploring along the way.
+          This is my little corner of the internet where I collect ideas, document things I'm learning, share occasional thoughts, and explore the subjects that catch my curiosity.
+          There's always something new to discover, and this is where I get to keep track of it all.
         </p>
       </div>
 
       <div className="home-decoration">
-        <p>Curiosity · Creativity · Growth</p>
+        <p>Explore · Discover · Create </p>
       </div>
       <img
   src={botanicalSprig}

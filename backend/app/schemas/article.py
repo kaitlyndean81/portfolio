@@ -1,3 +1,4 @@
+
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -28,6 +29,7 @@ class ArticleUpdate(BaseModel):
 class ArticleResponse(ArticleBase):
     id: int
     published_at: datetime | None = None
+    deleted_at: datetime | None = None
     created_at: datetime
     updated_at: datetime
 

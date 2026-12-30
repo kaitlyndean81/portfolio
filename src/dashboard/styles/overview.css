@@ -1,0 +1,129 @@
+/* Overview statistics */
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.overview-stat-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.overview-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--color-soft-lavender);
+  color: var(--color-forest);
+}
+
+.overview-stat-title {
+  margin-bottom: 0.35rem;
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+}
+
+.overview-stat-card h2 {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-body);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.overview-stat-description {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+}
+
+/* Recent writing section */
+.overview-section {
+  padding: 1.75rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.overview-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.overview-section-heading h2 {
+  margin-bottom: 0.35rem;
+  font-size: 1.6rem;
+}
+
+.overview-section-heading p {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+/* Empty writing state */
+.overview-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  padding: 2rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--border-radius);
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.overview-empty-state svg {
+  margin-bottom: 1rem;
+  color: var(--color-sage);
+}
+
+.overview-empty-state h3 {
+  margin-bottom: 0.5rem;
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.overview-empty-state p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Responsive overview */
+@media (max-width: 1100px) {
+  .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .overview-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-stat-card {
+    padding: 1.25rem;
+  }
+
+  .overview-section {
+    padding: 1.25rem;
+  }
+}

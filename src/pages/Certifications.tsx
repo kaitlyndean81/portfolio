@@ -175,9 +175,10 @@ function Certifications() {
         <p className="eyebrow">Professional Development</p>
         <h1>Certifications & Credentials</h1>
         <p>
-          A growing collection of the knowledge, skills,
-          training, and credentials I have developed
-          through education and independent learning.
+         Explore a continuously growing collection of courses, certificates,
+         and professional training I've completed throughout my learning journey. 
+         These credentials represent the different subjects I've explored,
+         the skills I've developed, and my commitment to continuing my education.
         </p>
       </div>
 

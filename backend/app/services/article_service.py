@@ -1,4 +1,7 @@
-from sqlalchemy import select
+
+from datetime import UTC, datetime, timedelta
+
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.models.article import Article
@@ -44,6 +47,7 @@ def get_articles(
 ) -> list[Article]:
     statement = (
         select(Article)
+        .where(Article.status != "trash")
         .order_by(Article.created_at.desc())
         .offset(skip)
         .limit(limit)
@@ -75,6 +79,13 @@ def update_article(
 
         article.tags = list(tags)
 
+    new_status = update_data.get("status")
+
+    if new_status == "trash" and article.status != "trash":
+        article.deleted_at = datetime.now(UTC)
+    elif new_status is not None and new_status != "trash":
+        article.deleted_at = None
+
     for field, value in update_data.items():
         setattr(article, field, value)
 
@@ -94,7 +105,9 @@ def delete_article(db: Session, article_id: int) -> bool:
     if article is None:
         return False
 
-    article.status = "trash"
+    if article.status != "trash":
+        article.status = "trash"
+        article.deleted_at = datetime.now(UTC)
 
     try:
         db.commit()
@@ -113,6 +126,7 @@ def restore_article(db: Session, article_id: int) -> Article | None:
         return None
 
     article.status = "draft"
+    article.deleted_at = None
 
     try:
         db.commit()
@@ -124,15 +138,39 @@ def restore_article(db: Session, article_id: int) -> Article | None:
     return article
 
 
+def purge_expired_articles(db: Session) -> int:
+    cutoff = datetime.now(UTC) - timedelta(days=30)
+
+    statement = (
+        delete(Article)
+        .where(
+            Article.status == "trash",
+            Article.deleted_at < cutoff,
+        )
+        .execution_options(synchronize_session=False)
+    )
+
+    try:
+        result = db.execute(statement)
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+
+    return result.rowcount or 0
+
+
 def get_trashed_articles(
     db: Session,
     skip: int = 0,
     limit: int = 100,
 ) -> list[Article]:
+    purge_expired_articles(db)
+
     statement = (
         select(Article)
         .where(Article.status == "trash")
-        .order_by(Article.updated_at.desc())
+        .order_by(Article.deleted_at.desc())
         .offset(skip)
         .limit(limit)
     )

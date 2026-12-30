@@ -560,6 +560,7 @@ body {
   }
 }
 /* Homepage bird illustration */
+/* Homepage bird illustration */
 .home-bird {
   position: absolute;
   right: 8%;
@@ -567,6 +568,7 @@ body {
   width: clamp(90px, 13vw, 150px);
   opacity: 0.75;
   pointer-events: none;
+  z-index: 0;
 }
 
 @media (max-width: 768px) {

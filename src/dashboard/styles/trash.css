@@ -1,0 +1,207 @@
+
+.trash-page {
+  width: 100%;
+}
+
+.trash-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0 1rem;
+}
+
+.trash-list-header h2 {
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+
+.trash-list-header p {
+  margin-top: 0.3rem;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+.trash-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: white;
+  color: var(--color-forest);
+  cursor: pointer;
+}
+
+.trash-refresh-button:hover {
+  background: var(--color-soft-lavender);
+}
+
+.trash-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.trash-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.trash-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: white;
+}
+
+.trash-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: var(--color-soft-lavender);
+  color: var(--color-forest);
+}
+
+.trash-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.trash-item-content h3 {
+  overflow-wrap: anywhere;
+  margin-bottom: 0.35rem;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+.trash-item-content p {
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+}
+
+.trash-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trash-restore-button,
+.trash-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: white;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.trash-restore-button {
+  color: var(--color-forest);
+}
+
+.trash-restore-button:hover {
+  background: var(--color-soft-lavender);
+}
+
+.trash-delete-button {
+  color: #A34E48;
+}
+
+.trash-delete-button:hover {
+  background: var(--color-soft-rose);
+}
+
+.trash-item-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.trash-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 2rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--border-radius);
+  background: white;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.trash-empty-state h3 {
+  margin: 1rem 0 0.4rem;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+}
+
+.trash-empty-state p {
+  font-size: 0.9rem;
+}
+
+.trash-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+  color: #A34E48;
+}
+
+.trash-error button {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: white;
+  color: var(--color-forest);
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .trash-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .trash-item-content {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .trash-item-actions {
+    width: 100%;
+    padding-left: 3.25rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .trash-item-actions {
+    flex-direction: column;
+    align-items: stretch;
+    padding-left: 0;
+  }
+
+  .trash-item-actions button {
+    width: 100%;
+  }
+}

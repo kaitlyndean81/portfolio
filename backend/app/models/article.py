@@ -1,3 +1,4 @@
+
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
@@ -10,6 +11,7 @@ from app.models.associations import article_tags
 if TYPE_CHECKING:
     from app.models.category import Category
     from app.models.tag import Tag
+
 
 class Article(Base):
     __tablename__ = "articles"
@@ -56,6 +58,11 @@ class Article(Base):
     )
 
     published_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    deleted_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
         nullable=True,
     )
